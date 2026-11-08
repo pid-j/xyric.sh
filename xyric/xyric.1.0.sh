@@ -168,13 +168,16 @@ _xyric-handle-input() {
             _xyric-change-ptr 1;;
         '^[[C'|d|D)
             # right arrow or D
-            # Source - https://stackoverflow.com/a/47541882
-            # Posted by Jellicle, modified by community. See post 'Timeline' for change history
-            # Retrieved 2026-10-29, License - CC BY-SA 4.0
-            if ! printf -- '%s\0' "${XYRIC_WATCH_LATER[@]}" | grep -Fxqz -- "$(_xyric-current-hovered)"; then
-                XYRIC_WATCH_LATER+=("$(_xyric-current-hovered)")
-                XYRIC_REWRITE=1
-            fi;;
+            local searchindex
+
+            for searchindex in "${!XYRIC_WATCH_LATER[@]}"; do
+                if [[ "${XYRIC_WATCH_LATER[$searchindex]}" = "$(_xyric-current-hovered)" ]]; then
+                    return
+                fi
+            done
+
+            XYRIC_WATCH_LATER+=("$(_xyric-current-hovered)")
+            XYRIC_REWRITE=1;;
         '^[[D'|a|A)
             # left arrow or A
             local delindex
@@ -213,7 +216,7 @@ _xyric-handle-input() {
         c|C)
             # C - view credits
             _xyric-goto-logo-end
-            printf -- '\e[0J'
+            printf -- '\e[0J'  # clear screen
             printf -- '\n'
 
             printf -- '  Xyric originally by \e[1;92m@DeafyLeaf\e[0m:\n'
