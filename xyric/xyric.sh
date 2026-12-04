@@ -1,1 +1,1 @@
-xyric.1.0.sh
+xyric.1.1.sh

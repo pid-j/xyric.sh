@@ -3,8 +3,8 @@
 # A port of Xyric to bash
 #
 # # Created
-# Author: Pigeon <scratch.mit.edu/0x1194>
-# Original: DeafyLeaf <scratch.mit.edu/DeafyLeaf>
+# Author: Pigeon <scratch.mit.edu/users/0x1194>
+# Original: DeafyLeaf <scratch.mit.edu/users/DeafyLeaf>
 # Date: Oct 30, 2026
 # License: MIT
 #
