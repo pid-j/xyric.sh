@@ -12,18 +12,12 @@
 # - Pigeon <scratch.mit.edu/0x1194>
 
 XYRIC_REWRITE=0
-declare -i XYRIC_REWRITE
-
 XYRIC_POINTER=0
-declare -i XYRIC_POINTER
-
 XYRIC_POINTER_WATCH_LATER=-1
-declare -i XYRIC_POINTER_WATCH_LATER
 
 # set to 0 to hide controls by default;
 # set to 1 to show controls by default
 XYRIC_SHOW_CONTROLS=0
-declare -i XYRIC_SHOW_CONTROLS
 
 XYRIC_SELECTION=(
     'The Blueberry Virus'
