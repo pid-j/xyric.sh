@@ -5,7 +5,7 @@
 # # Created
 # Author: Pigeon <scratch.mit.edu/users/0x1194>
 # Original: DeafyLeaf <scratch.mit.edu/users/DeafyLeaf>
-# Date: Oct 30, 2026
+# Date: Dec 4, 2026
 # License: MIT
 #
 # # Contributors
@@ -149,6 +149,15 @@ _xyric-goto-logo-end() {
     printf -- '\e[21;1H'
 }
 
+_xyric-refresh() {
+  _xyric-init-altbuf
+
+  _xyric-logo
+  printf '\n'
+
+  XYRIC_REWRITE=1
+}
+
 _xyric-readkey() {
     local input subinput
     IFS= read -r -n1 -s input
@@ -226,12 +235,7 @@ _xyric-handle-input() {
             fi;;
         r|R)
             # R - fully refresh screen
-            _xyric-init-altbuf
-
-            _xyric-logo
-            printf '\n'
-
-            XYRIC_REWRITE=1;;
+            _xyric-refresh;;
         c|C)
             # C - view credits
             _xyric-goto-logo-end
@@ -347,7 +351,7 @@ xyric() {
     _xyric-logo
     printf '\n'
 
-    trap _xyric-rewrite WINCH
+    trap _xyric-refresh WINCH
     _xyric-rewrite
 
     while true; do
